@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-29T10:06:44.971Z",
+    "end": "2026-05-29T10:06:48.094Z",
+    "duration": 3123,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "be75fec5-bc37-419e-b042-290ccb934613",
+      "title": "",
+      "fullFile": "cypress\\e2e\\assertions.cy.ts",
+      "file": "cypress\\e2e\\assertions.cy.ts",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "fe3ce05c-2837-49ac-b888-5b03f8cf963c",
+          "title": "Learning Assertions",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "My Assertions related code",
+              "fullTitle": "Learning Assertions My Assertions related code",
+              "timedOut": null,
+              "duration": 804,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('https://example.cypress.io/');\ncy.contains('get').click();\n// IMPLICIT ASSERTIONS:\ncy.get('#query-btn')\n    .should('contain', 'Button')\n    .should('have.class', 'query-btn')\n    .should('be.visible')\n    .should('be.enabled');\ncy.get('#query-btn').invoke('attr', 'id')\n    .should('equal', 'query-btn');\n// Chaining of Assertions\ncy.get('#query-btn')\n    .should('have.class', 'query-btn')\n    .and('be.visible')\n    .and('be.enabled');\n// EXPLICIT ASSERTIONS:\nexpect(true).to.be.true;\nlet name = 'Prabhdeep';\nexpect(name).to.be.equal('Prabhdeep');\n// Assert\nassert.equal(4, 4, \"Case Failed\");\n// Assert Strict Equals\nassert.strictEqual('4', '4', \"Not Strict equals\");",
+              "err": {},
+              "uuid": "552cdbb7-afa0-45f7-9efc-5ac9bbd61f57",
+              "parentUUID": "fe3ce05c-2837-49ac-b888-5b03f8cf963c",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "552cdbb7-afa0-45f7-9efc-5ac9bbd61f57"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 804,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mocha",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

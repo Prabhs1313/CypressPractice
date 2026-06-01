@@ -1,0 +1,105 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 1,
+    "passes": 1,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-05-29T10:06:51.473Z",
+    "end": "2026-05-29T10:07:22.103Z",
+    "duration": 30630,
+    "testsRegistered": 1,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "0723fad3-435c-4c52-87a7-62cb4da07156",
+      "title": "",
+      "fullFile": "cypress\\e2e\\orangcrmtest.cy.ts",
+      "file": "cypress\\e2e\\orangcrmtest.cy.ts",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "4db1825f-f1f1-47be-bbdb-4228541fdf66",
+          "title": "Basic Test Suite",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "Should log in and navigate to PIM in a continuous flow",
+              "fullTitle": "Basic Test Suite Should log in and navigate to PIM in a continuous flow",
+              "timedOut": null,
+              "duration": 30443,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.env(['adminUser', 'adminPass', 'baseUrl']).then(({ adminUser, adminPass, baseUrl }) => {\n    // 1. Login\n    orangecrm.navigateUrl(baseUrl);\n    cy.wait(3000);\n    orangecrm.loginApplication(adminUser, adminPass);\n    cy.wait(3000);\n    _support_pageutil__WEBPACK_IMPORTED_MODULE_4__.PageUtil.waitForLoader(5000);\n    cy.url().should('include', '/dashboard');\n    // 2. Click PIM Link in continuation\n    _pages_orangeHrmPage_cy__WEBPACK_IMPORTED_MODULE_2__.menu.clickMenu('PIM');\n    cy.url().should('include', '/pim/viewEmployeeList');\n    //3. Add Employee\n    cy.contains('button', 'Add').click();\n    _support_pageutil__WEBPACK_IMPORTED_MODULE_4__.PageUtil.waitForLoader(10000);\n    cy.url().should('include', '/pim/addEmployee');\n    const firstName = _support_stringutil__WEBPACK_IMPORTED_MODULE_3__.StringUtil.generateDynamicName('*5');\n    addemployee.enterUserFirstAndLastName(firstName, 'Test');\n    const employeeId = _support_stringutil__WEBPACK_IMPORTED_MODULE_3__.StringUtil.generateRandomNumber('5');\n    addemployee.addEmployeeId(employeeId);\n    cy.wait(4000);\n    cy.url().should('include', '/pim/viewPersonalDetails/empNumber');\n    addemployee.selectNationality('Indian');\n    cy.wait(1000);\n    addemployee.selectMaritalStatus('Married');\n    cy.wait(1000);\n    addemployee.selectGender('Male');\n    const licenseNo = _support_stringutil__WEBPACK_IMPORTED_MODULE_3__.StringUtil.generateRandomNumber('5');\n    addemployee.addDriverLicense(licenseNo);\n    addemployee.clickSaveFirstBtn();\n    _support_pageutil__WEBPACK_IMPORTED_MODULE_4__.PageUtil.waitForLoader(5000);\n});",
+              "err": {},
+              "uuid": "5ca0f05b-c135-4cc0-967c-7d5e228f6cce",
+              "parentUUID": "4db1825f-f1f1-47be-bbdb-4228541fdf66",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "5ca0f05b-c135-4cc0-967c-7d5e228f6cce"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 30443,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports/mocha",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.3.2"
+    }
+  }
+}

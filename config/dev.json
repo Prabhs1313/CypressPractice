@@ -1,0 +1,6 @@
+{
+  "baseUrl": "https://opensource-demo.orangehrmlive.com/web/index.php/auth/login",
+  "envName": "Development",
+  "adminUser": "Admin",
+  "adminPass": "admin123"
+}

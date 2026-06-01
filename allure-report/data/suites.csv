@@ -1,0 +1,4 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","804","My Assertions related code","Learning Assertions","2026-05-29","passed","2026-05-29","","","",""
+"","8005","Login Test Case","My first test suite","2026-05-29","passed","2026-05-29","","","",""
+"","30443","Should log in and navigate to PIM in a continuous flow","Basic Test Suite","2026-05-29","passed","2026-05-29","","","",""
